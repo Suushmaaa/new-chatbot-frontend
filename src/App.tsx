@@ -18,6 +18,9 @@ interface ChatResponse {
   error?: string;
 }
 
+// Use environment variable or fallback to localhost for development
+const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000';
+
 const App: React.FC = () => {
   const [messages, setMessages] = useState<Message[]>([]);
   const [inputText, setInputText] = useState('');
@@ -38,7 +41,7 @@ const App: React.FC = () => {
   const initializeSession = async () => {
     try {
       console.log('🔄 Creating new session...');
-      const response = await fetch('http://localhost:5000/api/sessions', {
+      const response = await fetch(`${API_URL}/api/sessions`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -83,6 +86,7 @@ const App: React.FC = () => {
 
     console.log('📤 Sending message:', inputText);
     console.log('🔑 Using session ID:', sessionId);
+    console.log('🌐 API URL:', API_URL);
 
     const userMessage: Message = {
       id: Date.now().toString(),
@@ -97,7 +101,7 @@ const App: React.FC = () => {
     setIsLoading(true);
 
     try {
-      const response = await fetch('http://localhost:5000/api/chat', {
+      const response = await fetch(`${API_URL}/api/chat`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -142,7 +146,7 @@ const App: React.FC = () => {
     try {
       if (sessionId) {
         console.log('🗑️ Clearing session:', sessionId);
-        await fetch(`http://localhost:5000/api/sessions/${sessionId}`, {
+        await fetch(`${API_URL}/api/sessions/${sessionId}`, {
           method: 'DELETE',
         });
       }
